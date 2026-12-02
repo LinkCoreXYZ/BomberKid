@@ -34,14 +34,15 @@ Three difficulty levels (**Easy**, **Medium**, **Hard**) change monster speed, l
 - 🔊 Synthesised sound effects and background music, with volume controls and vibration
 - 💾 Autosave, so **Continue** picks up where you left off
 - 📊 Statistics, settings and progress remembered on your device
-- 📱 Phone-first touch controls, with keyboard and gamepad support on desktop
+- 📱 Phone-first touch controls: on-screen pad, or swipe anywhere on the board to move
+- ⌨️ Keyboard and gamepad support on desktop
 - 📦 Installable and fully playable offline
 
 ## 🕹️ Controls
 
 | | Move | Bomb |
 |---|---|---|
-| Touch | On-screen pad | Bomb button |
+| Touch | On-screen pad, or drag anywhere on the board | Bomb button (or tap the board in Swipe mode) |
 | Keyboard | Arrows or W A S D | Space |
 | Two Players | P1: W A S D · P2: Arrows | P1: Space · P2: Enter |
 | Gamepad | D-pad or stick | A button |

@@ -116,7 +116,7 @@
       <div class="card"><h3>Controls</h3>
         <table class="keys">
           <tr><th></th><th>Move</th><th>Bomb</th></tr>
-          <tr><td>Touch</td><td>On-screen pad</td><td>Bomb button</td></tr>
+          <tr><td>Touch</td><td>On-screen pad, or drag anywhere on the board</td><td>Bomb button (or tap the board in Swipe mode)</td></tr>
           <tr><td>Keyboard</td><td>Arrows or W A S D</td><td>Space</td></tr>
           <tr><td>Two Players: P1</td><td>W A S D</td><td>Space</td></tr>
           <tr><td>Two Players: P2</td><td>Arrow keys</td><td>Enter</td></tr>
@@ -171,6 +171,7 @@
       <div class="row"><div><b>Vibration</b><small>Where your device supports it</small></div><label class="switch"><input type="checkbox" id="set-vib"><i></i></label></div>
       <h3 class="label">Controls</h3>
       <div class="row stack"><b>On-screen controls</b><div class="seg" id="set-controls"><button data-v="auto">Auto</button><button data-v="on">On</button><button data-v="off">Off</button></div></div>
+      <div class="row stack"><b>Touch movement</b><div class="seg" id="set-touch"><button data-v="both">Pad + Swipe</button><button data-v="pad">Pad</button><button data-v="swipe">Swipe</button></div></div>
       <div class="row"><div><b>Left-handed layout</b><small>Swap the pad and bomb button</small></div><label class="switch"><input type="checkbox" id="set-lefty"><i></i></label></div>
       <h3 class="label">Data</h3>
       <div class="btn-row"><button class="btn small" id="set-reset-stats">Reset statistics</button><button class="btn small danger" id="set-reset-all">Reset everything</button></div>
@@ -183,8 +184,13 @@
     <div class="scroll"><div class="col center">
       <svg class="mascot big float"><use href="#mascot"/></svg>
       <h1 class="logo small">Bomber<span>Kid</span></h1>
-      <p class="muted">Version 1.0.0</p>
+      <p class="muted">Version 1.1.0</p>
       <p>A modern bomb-blasting arcade game with Adventure, Battle and Two Player modes. Works offline and installs like an app.</p>
+      <div class="card note">
+        <small class="label">About the original game</small>
+        <p>Bomberman is a classic arcade maze game where you place bombs to blast crates, collect power-ups and outlast your rivals. It was first released by Hudson Soft in 1983 and became famous worldwide with its 1985 NES version.</p>
+        <p>BomberKid is a fan-made recreation for WebOS, with its own characters, art, sound and rules. It is not affiliated with or endorsed by the creators or owners of the original game.</p>
+      </div>
       <div class="card dev">
         <small class="label">Developer</small>
         <b>Tasmon Islam</b>
@@ -202,7 +208,7 @@
       <div class="hud-time" id="hud-time">0:00</div>
     </div>
     <div class="powbar" id="powbar"></div>
-    <div class="stage" id="stage"><canvas id="board"></canvas></div>
+    <div class="stage" id="stage"><canvas id="board"></canvas><div class="swipe-ring" id="swipe-ring"><i></i></div></div>
     <div class="controls" id="controls">
       <div class="ctl ctl-p1">
         <div class="pad" data-slot="0"><i class="knob"></i></div>

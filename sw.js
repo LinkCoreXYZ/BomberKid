@@ -1,5 +1,5 @@
 /* BomberKid service worker: caches everything so the game works offline. */
-var CACHE = 'bomberkid-v1.0.0';
+var CACHE = 'bomberkid-v1.1.0';
 var FILES = [
   './', 'index.html', 'manifest.json', 'css/style.css',
   'js/storage.js', 'js/engine.js', 'js/ai.js', 'js/sound.js', 'js/render.js', 'js/game.js', 'js/ui.js', 'js/main.js',
