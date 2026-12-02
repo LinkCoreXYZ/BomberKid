@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="arena" data-scheme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>BomberKid</title>
+<meta name="description" content="BomberKid - a modern bomb-blasting arcade game. Adventure, Battle and Two Player modes.">
+<meta name="theme-color" content="#0b1226">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BomberKid">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mascot" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="93" rx="26" ry="5" fill="#000" opacity=".18"/>
+      <rect x="30" y="58" width="40" height="28" rx="12" fill="#3b82f6"/>
+      <rect x="26" y="80" width="18" height="10" rx="5" fill="#1e3a8a"/>
+      <rect x="56" y="80" width="18" height="10" rx="5" fill="#1e3a8a"/>
+      <circle cx="50" cy="40" r="28" fill="#60a5fa"/>
+      <circle cx="50" cy="42" r="19" fill="#ffe4c7"/>
+      <circle cx="43" cy="42" r="3.4" fill="#1e293b"/><circle cx="57" cy="42" r="3.4" fill="#1e293b"/>
+      <circle cx="44.2" cy="40.8" r="1.1" fill="#fff"/><circle cx="58.2" cy="40.8" r="1.1" fill="#fff"/>
+      <path d="M44 50q6 5 12 0" stroke="#1e293b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M50 12v-7" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="5" r="5" fill="#f43f5e"/>
+      <ellipse cx="38" cy="26" rx="8" ry="4" fill="#fff" opacity=".35" transform="rotate(-25 38 26)"/>
+    </symbol>
+    <symbol id="i-bomb" viewBox="0 0 24 24"><circle cx="11" cy="14" r="7.5" fill="currentColor"/><path d="M16 7.5l3-3M18.5 3.5l2 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13 2L4 14h6l-1 8 9-12h-6z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3 7 7 .6-5.3 4.8 1.6 7.3L12 17.8 5.7 21.7l1.6-7.3L2 9.6 9 9z"/></symbol>
+    <symbol id="i-skull" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a8 8 0 0 0-8 8c0 3 1.5 5 3 6v4h10v-4c1.500-1 3-3 3-6a8 8 0 0 0-8-8zm-3 9a1.800 1.800 0 1 1 0 3.600A1.800 1.800 0 0 1 9 11zm6 0a1.800 1.800 0 1 1 0 3.600A1.800 1.800 0 0 1 15 11z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4.500" height="16" rx="1.500" fill="currentColor"/><rect x="13.500" y="4" width="4.500" height="16" rx="1.500" fill="currentColor"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+
+  <!-- Splash -->
+  <section id="splash" class="screen active" aria-label="Loading">
+    <div class="center-col">
+      <svg class="mascot big float"><use href="#mascot"/></svg>
+      <h1 class="logo">Bomber<span>Kid</span></h1>
+      <div class="loadbar"><i></i></div>
+      <p class="tiny">Loading&hellip;</p>
+    </div>
+  </section>
+
+  <!-- Main menu -->
+  <section id="menu" class="screen">
+    <div class="menu-wrap">
+      <div class="menu-head">
+        <svg class="mascot float"><use href="#mascot"/></svg>
+        <h1 class="logo">Bomber<span>Kid</span></h1>
+        <p class="tag">Blast. Dodge. Win.</p>
+      </div>
+      <nav class="menu-list">
+        <button class="btn big accent2" id="btn-continue" hidden><span>Continue</span><small id="continue-sub"></small></button>
+        <button class="btn big primary" data-push="setup">Play</button>
+        <button class="btn big" data-push="howto">How to Play</button>
+        <button class="btn big" data-push="stats">Statistics</button>
+        <button class="btn big" data-push="settings">Settings</button>
+        <button class="btn big" data-push="about">About</button>
+      </nav>
+      <button class="btn small ghost" id="btn-install" hidden>Install app</button>
+    </div>
+  </section>
+
+  <!-- New game -->
+  <section id="setup" class="screen">
+    <header class="bar"><button class="icon-btn" data-back aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button><h2>New Game</h2></header>
+    <div class="scroll"><div class="col">
+      <h3 class="label">Mode</h3>
+      <div class="mode-cards" id="setup-mode">
+        <button class="mode-card" data-mode="adventure"><b>Adventure</b><span>Beat the monsters, find the exit, climb level after level.</span></button>
+        <button class="mode-card" data-mode="battle"><b>Battle</b><span>Fight computer rivals. Last kid standing wins.</span></button>
+        <button class="mode-card" data-mode="duo"><b>Two Players</b><span>Face a friend on one device. Add computer rivals if you like.</span></button>
+      </div>
+      <div id="opt-diff">
+        <h3 class="label">Difficulty</h3>
+        <div class="seg" id="setup-diff">
+          <button data-diff="easy">Easy</button><button data-diff="medium">Medium</button><button data-diff="hard">Hard</button>
+        </div>
+      </div>
+      <div class="row" id="opt-bots">
+        <div><b id="bots-label">Computer rivals</b><small>How many computer kids join the fight</small></div>
+        <div class="stepper"><button data-step="bots" data-d="-1" aria-label="Fewer">&minus;</button><output id="bots-val">2</output><button data-step="bots" data-d="1" aria-label="More">+</button></div>
+      </div>
+      <div class="row" id="opt-rounds">
+        <div><b>Rounds to win</b><small>First to this many rounds takes the match</small></div>
+        <div class="stepper"><button data-step="rounds" data-d="-1" aria-label="Fewer">&minus;</button><output id="rounds-val">2</output><button data-step="rounds" data-d="1" aria-label="More">+</button></div>
+      </div>
+      <h3 class="label">Your kid</h3>
+      <div class="heroes" id="setup-hero"></div>
+      <p class="hint" id="setup-hint"></p>
+    </div></div>
+    <footer class="bar-bottom"><button class="btn big primary" id="btn-start">Start Game</button></footer>
+  </section>
+
+  <!-- How to play -->
+  <section id="howto" class="screen">
+    <header class="bar"><button class="icon-btn" data-back aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button><h2>How to Play</h2></header>
+    <div class="scroll"><div class="col prose">
+      <div class="card"><h3>The goal</h3>
+        <p><b>Adventure:</b> blow up the soft crates, defeat every monster, then step into the glowing exit. Don't run out of lives or time.</p>
+        <p><b>Battle &amp; Two Players:</b> be the last kid standing. After the timer runs out the arena starts closing in, so keep moving!</p></div>
+      <div class="card"><h3>Controls</h3>
+        <table class="keys">
+          <tr><th></th><th>Move</th><th>Bomb</th></tr>
+          <tr><td>Touch</td><td>On-screen pad</td><td>Bomb button</td></tr>
+          <tr><td>Keyboard</td><td>Arrows or W A S D</td><td>Space</td></tr>
+          <tr><td>Two Players: P1</td><td>W A S D</td><td>Space</td></tr>
+          <tr><td>Two Players: P2</td><td>Arrow keys</td><td>Enter</td></tr>
+          <tr><td>Gamepad</td><td>D-pad or stick</td><td>A button</td></tr>
+        </table>
+        <p>Press <b>Esc</b> or <b>P</b> (or the pause button) to pause.</p></div>
+      <div class="card"><h3>Power-ups</h3>
+        <ul class="legend">
+          <li><i class="pu b"><svg class="ic"><use href="#i-bomb"/></svg></i><span><b>Extra Bomb</b> Place one more bomb at a time.</span></li>
+          <li><i class="pu f"><svg class="ic"><use href="#i-flame"/></svg></i><span><b>Flame</b> Explosions reach one tile further.</span></li>
+          <li><i class="pu s"><svg class="ic"><use href="#i-bolt"/></svg></i><span><b>Speed</b> Run faster.</span></li>
+          <li><i class="pu h"><svg class="ic"><use href="#i-shield"/></svg></i><span><b>Shield</b> Survives one hit.</span></li>
+        </ul>
+        <p>Power-ups hide inside soft crates. Explosions destroy power-ups lying on the floor, so grab them quickly.</p></div>
+      <div class="card"><h3>Monsters</h3>
+        <p><b>Blob</b> wanders. <b>Speedy</b> darts around. <b>Chaser</b> hunts you down. <b>Ghost</b> drifts through crates.</p></div>
+      <div class="card"><h3>Tips</h3>
+        <ul class="tips">
+          <li>Bombs explode after about 2 seconds and trigger other bombs in their blast.</li>
+          <li>You can walk off a bomb you just placed, but not back onto it.</li>
+          <li>Always plan an escape route before placing a bomb.</li>
+          <li>Trap rivals in corridors by blocking their way with a bomb.</li>
+        </ul></div>
+    </div></div>
+  </section>
+
+  <!-- Statistics -->
+  <section id="stats" class="screen">
+    <header class="bar"><button class="icon-btn" data-back aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button><h2>Statistics</h2></header>
+    <div class="scroll"><div class="col">
+      <div class="stat-grid" id="stat-grid"></div>
+      <button class="btn small ghost" id="btn-reset-stats">Reset statistics</button>
+    </div></div>
+  </section>
+
+  <!-- Settings -->
+  <section id="settings" class="screen overlay-screen">
+    <header class="bar"><button class="icon-btn" data-back aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button><h2>Settings</h2></header>
+    <div class="scroll"><div class="col">
+      <h3 class="label">Appearance</h3>
+      <div class="seg" id="set-scheme"><button data-v="light">Light</button><button data-v="dark">Dark</button><button data-v="system">System</button></div>
+      <div class="themes" id="set-theme">
+        <button data-v="arena"><i style="background:linear-gradient(135deg,#3b82f6,#22d3ee)"></i>Arena</button>
+        <button data-v="candy"><i style="background:linear-gradient(135deg,#ec4899,#a855f7)"></i>Candy</button>
+        <button data-v="jungle"><i style="background:linear-gradient(135deg,#16a34a,#84cc16)"></i>Jungle</button>
+      </div>
+      <h3 class="label">Sound</h3>
+      <div class="row"><b>Sound effects</b><label class="switch"><input type="checkbox" id="set-sfx"><i></i></label></div>
+      <div class="row"><b>Effects volume</b><input type="range" id="set-sfxvol" min="0" max="100"></div>
+      <div class="row"><b>Music</b><label class="switch"><input type="checkbox" id="set-music"><i></i></label></div>
+      <div class="row"><b>Music volume</b><input type="range" id="set-musicvol" min="0" max="100"></div>
+      <div class="row"><div><b>Vibration</b><small>Where your device supports it</small></div><label class="switch"><input type="checkbox" id="set-vib"><i></i></label></div>
+      <h3 class="label">Controls</h3>
+      <div class="row stack"><b>On-screen controls</b><div class="seg" id="set-controls"><button data-v="auto">Auto</button><button data-v="on">On</button><button data-v="off">Off</button></div></div>
+      <div class="row"><div><b>Left-handed layout</b><small>Swap the pad and bomb button</small></div><label class="switch"><input type="checkbox" id="set-lefty"><i></i></label></div>
+      <h3 class="label">Data</h3>
+      <div class="btn-row"><button class="btn small" id="set-reset-stats">Reset statistics</button><button class="btn small danger" id="set-reset-all">Reset everything</button></div>
+    </div></div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="screen">
+    <header class="bar"><button class="icon-btn" data-back aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button><h2>About</h2></header>
+    <div class="scroll"><div class="col center">
+      <svg class="mascot big float"><use href="#mascot"/></svg>
+      <h1 class="logo small">Bomber<span>Kid</span></h1>
+      <p class="muted">Version 1.0.0</p>
+      <p>A modern bomb-blasting arcade game with Adventure, Battle and Two Player modes. Works offline and installs like an app.</p>
+      <div class="card dev">
+        <small class="label">Developer</small>
+        <b>Tasmon Islam</b>
+        <a href="mailto:tasmon@outlook.com">tasmon@outlook.com</a>
+      </div>
+      <p class="muted">Made for WebOS &middot; MIT License</p>
+    </div></div>
+  </section>
+
+  <!-- Game -->
+  <section id="game" class="screen">
+    <div class="hud">
+      <button class="icon-btn" id="btn-pause" aria-label="Pause"><svg class="ic"><use href="#i-pause"/></svg></button>
+      <div class="hud-mid" id="hud-mid"></div>
+      <div class="hud-time" id="hud-time">0:00</div>
+    </div>
+    <div class="powbar" id="powbar"></div>
+    <div class="stage" id="stage"><canvas id="board"></canvas></div>
+    <div class="controls" id="controls">
+      <div class="ctl ctl-p1">
+        <div class="pad" data-slot="0"><i class="knob"></i></div>
+        <button class="bombbtn" data-slot="0" aria-label="Place bomb"><svg class="ic"><use href="#i-bomb"/></svg></button>
+      </div>
+      <div class="ctl ctl-p2">
+        <button class="bombbtn" data-slot="1" aria-label="Player 2 bomb"><svg class="ic"><use href="#i-bomb"/></svg></button>
+        <div class="pad" data-slot="1"><i class="knob"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pause -->
+  <div id="pause" class="modal" aria-hidden="true"><div class="card dialog">
+    <h2>Paused</h2>
+    <button class="btn big primary" data-act="resume">Resume</button>
+    <button class="btn big" data-act="restart">Restart</button>
+    <button class="btn big" data-act="pause-settings">Settings</button>
+    <button class="btn big danger" data-act="quit">Quit</button>
+  </div></div>
+
+  <!-- Result -->
+  <div id="result" class="modal" aria-hidden="true"><div class="card dialog result">
+    <svg class="mascot float" id="res-mascot"><use href="#mascot"/></svg>
+    <h2 id="res-title"></h2>
+    <p id="res-sub" class="muted"></p>
+    <div class="res-stats" id="res-stats"></div>
+    <button class="btn big primary" data-act="again">Play again</button>
+    <button class="btn big" data-act="menu">Main menu</button>
+  </div></div>
+
+  <!-- Confirm -->
+  <div id="confirm" class="modal" aria-hidden="true"><div class="card dialog">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-text" class="muted"></p>
+    <button class="btn big danger" id="confirm-ok">OK</button>
+    <button class="btn big" id="confirm-cancel">Cancel</button>
+  </div></div>
+
+  <div id="toast" role="status"></div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/render.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
