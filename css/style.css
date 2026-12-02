@@ -281,3 +281,18 @@ body.duo .ctl-p2 { padding-left: 2px; }
   .loadbar i { width: 100%; } .menu-list .btn { opacity: 1; }
   .screen, .modal, .dialog { transition: none; }
 }
+
+/* ---------- swipe movement ---------- */
+.swipe-ring {
+  position: absolute; left: 0; top: 0; width: 88px; height: 88px; border-radius: 50%; pointer-events: none; z-index: 2;
+  border: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent);
+  opacity: 0; transition: opacity .12s;
+}
+.swipe-ring.on { opacity: .85; }
+.swipe-ring i { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+body.touch-swipe:not(.duo) .ctl-p1 .pad { display: none; }
+body.touch-swipe:not(.duo) .ctl-p1 { justify-content: flex-end; }
+body.touch-swipe.lefty:not(.duo) .ctl-p1 { justify-content: flex-end; }
+.card.note { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.card.note .label { margin: 0; }
+.card.note p { font-size: 14px; line-height: 1.5; color: var(--ink); }
