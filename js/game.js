@@ -11,6 +11,7 @@
   var raf = 0, last = 0, acc = 0, saveT = 0, secT = 0, secAcc = 0, hudKey = '';
   var els = {}, kbDown = [], bombQ = [false, false], touch = [{ dx: 0, dy: 0 }, { dx: 0, dy: 0 }];
   var padPrevStart = false, musicMode = '';
+  var swipe = { dx: 0, dy: 0 }, NO_DIR = { dx: 0, dy: 0 };
   var hooks = { onPause: function () {}, onResult: function () {}, onPauseRequest: function () {} };
 
   function $(id) { return document.getElementById(id); }
@@ -88,7 +89,8 @@
     var inputs = [];
     for (var slot = 0; slot < 2; slot++) {
       var k = kbDir(slot), t = touch[slot], g = padInput(slot);
-      var d = (k.dx || k.dy) ? k : (t.dx || t.dy) ? t : g;
+      var sw = slot === 0 ? swipe : NO_DIR;
+      var d = (k.dx || k.dy) ? k : (t.dx || t.dy) ? t : (sw.dx || sw.dy) ? sw : g;
       inputs[slot] = { dx: d.dx, dy: d.dx ? 0 : d.dy, bomb: bombQ[slot] || g.bomb };
       bombQ[slot] = false;
     }
@@ -131,11 +133,58 @@
     });
   }
 
+  /* Swipe: touch and drag anywhere on the board to walk. The start point acts as a floating pad. */
+  var sw = { id: null, ax: 0, ay: 0, t0: 0, moved: false };
+  function swipeActive() {
+    return document.body.classList.contains('touch-controls') && !document.body.classList.contains('duo') &&
+      (BK.settings || {}).touchMode !== 'pad' && running && !paused;
+  }
+  function bindSwipe() {
+    var stage = els.stage, ring = $('swipe-ring'), dot = ring.firstElementChild, R = 44;
+    function place(x, y, fx, fy) {
+      var r = stage.getBoundingClientRect();
+      ring.style.transform = 'translate(' + (x - r.left - R) + 'px,' + (y - r.top - R) + 'px)';
+      dot.style.transform = 'translate(' + (fx - x) + 'px,' + (fy - y) + 'px)';
+    }
+    function stop() {
+      if (sw.id === null) return;
+      sw.id = null; swipe.dx = 0; swipe.dy = 0; ring.classList.remove('on');
+    }
+    stage.addEventListener('pointerdown', function (ev) {
+      if (ev.pointerType === 'mouse' || sw.id !== null || !swipeActive()) return;
+      ev.preventDefault();
+      sw.id = ev.pointerId; sw.ax = ev.clientX; sw.ay = ev.clientY; sw.t0 = performance.now(); sw.moved = false;
+      try { stage.setPointerCapture(ev.pointerId); } catch (e) { /* ignore */ }
+      place(sw.ax, sw.ay, sw.ax, sw.ay); ring.classList.add('on');
+    });
+    stage.addEventListener('pointermove', function (ev) {
+      if (ev.pointerId !== sw.id) return;
+      var dx = ev.clientX - sw.ax, dy = ev.clientY - sw.ay, len = Math.sqrt(dx * dx + dy * dy);
+      if (len > R * 0.45) {
+        sw.moved = true;
+        if (Math.abs(dx) > Math.abs(dy)) { swipe.dx = dx > 0 ? 1 : -1; swipe.dy = 0; }
+        else { swipe.dy = dy > 0 ? 1 : -1; swipe.dx = 0; }
+      } else if (len < R * 0.2) { swipe.dx = 0; swipe.dy = 0; }
+      if (len > R) { sw.ax = ev.clientX - (dx / len) * R; sw.ay = ev.clientY - (dy / len) * R; }
+      place(sw.ax, sw.ay, ev.clientX, ev.clientY);
+    });
+    function up(ev) {
+      if (ev.pointerId !== sw.id) return;
+      var tap = !sw.moved && performance.now() - sw.t0 < 260 && (BK.settings || {}).touchMode === 'swipe';
+      stop();
+      if (tap && ev.type === 'pointerup') bombQ[0] = true;
+    }
+    stage.addEventListener('pointerup', up);
+    stage.addEventListener('pointercancel', up);
+    stage.addEventListener('lostpointercapture', stop);
+  }
+
   function applyControls() {
     var st = BK.settings || {};
     var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
     var show = st.controls === 'on' || (st.controls !== 'off' && (coarse || BK.sawTouch));
     document.body.classList.toggle('touch-controls', !!show);
+    document.body.classList.toggle('touch-swipe', st.touchMode === 'swipe');
     document.body.classList.toggle('lefty', !!st.lefty);
     document.body.classList.toggle('duo', !!(s && s.mode === 'duo'));
     resize();
@@ -287,7 +336,7 @@
   /* ---------- public ---------- */
   function begin() {
     running = true; paused = false; acc = 0; saveT = 0; secT = 0; secAcc = 0; hudKey = '';
-    kbDown.length = 0; bombQ = [false, false]; touch[0].dx = touch[0].dy = touch[1].dx = touch[1].dy = 0;
+    kbDown.length = 0; bombQ = [false, false]; swipe.dx = swipe.dy = 0; touch[0].dx = touch[0].dy = touch[1].dx = touch[1].dy = 0;
     BK.Render.reset();
     BK.Sound.duck(false);
     applyControls();
@@ -303,6 +352,7 @@
       els.stage = $('stage'); els.mid = $('hud-mid'); els.pow = $('powbar'); els.time = $('hud-time');
       BK.Render.init($('board'));
       bindTouch();
+      bindSwipe();
       window.addEventListener('keydown', onKeyDown);
       window.addEventListener('keyup', onKeyUp);
       window.addEventListener('blur', function () { kbDown.length = 0; });

@@ -157,6 +157,7 @@
     $$('#set-scheme button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v') === st.scheme); });
     $$('#set-theme button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v') === st.theme); });
     $$('#set-controls button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v') === st.controls); });
+    $$('#set-touch button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v') === st.touchMode); });
     $('set-sfx').checked = st.sfx; $('set-music').checked = st.music; $('set-vib').checked = st.vibration; $('set-lefty').checked = st.lefty;
     $('set-sfxvol').value = Math.round(st.sfxVol * 100); $('set-musicvol').value = Math.round(st.musicVol * 100);
     $('set-vib').closest('.row').hidden = !navigator.vibrate;
@@ -169,7 +170,7 @@
         applyTheme(); saveSettings(); renderSettings();
       });
     }
-    seg('set-scheme', 'scheme'); seg('set-theme', 'theme'); seg('set-controls', 'controls');
+    seg('set-scheme', 'scheme'); seg('set-theme', 'theme'); seg('set-controls', 'controls'); seg('set-touch', 'touchMode');
     [['set-sfx', 'sfx'], ['set-music', 'music'], ['set-vib', 'vibration'], ['set-lefty', 'lefty']].forEach(function (p) {
       $(p[0]).addEventListener('change', function () {
         BK.settings[p[1]] = $(p[0]).checked; saveSettings();

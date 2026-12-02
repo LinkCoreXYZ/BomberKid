@@ -40,6 +40,7 @@
     musicVol: 0.5,
     vibration: true,
     controls: 'auto',   // auto | on | off
+    touchMode: 'both',  // both | pad | swipe
     lefty: false
   };
   var DEFAULT_SETUP = { mode: 'adventure', diff: 'medium', bots: 2, rounds: 2, hero: 0 };
